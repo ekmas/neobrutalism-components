@@ -63,6 +63,8 @@ function Carousel({
   )
   const [canScrollPrev, setCanScrollPrev] = React.useState(false)
   const [canScrollNext, setCanScrollNext] = React.useState(false)
+  const [announcement, setAnnouncement] = React.useState("")
+  const selectedSnapRef = React.useRef<number | null>(null)
 
   const onSelect = React.useCallback((api: CarouselApi) => {
     if (!api) {
@@ -71,6 +73,21 @@ function Carousel({
 
     setCanScrollPrev(api.canScrollPrev())
     setCanScrollNext(api.canScrollNext())
+
+    const selectedSnap = api.selectedScrollSnap()
+
+    // Announce position changes to screen readers, but stay silent for the
+    // initial selection so the carousel does not speak on page load.
+    if (
+      selectedSnapRef.current !== null &&
+      selectedSnapRef.current !== selectedSnap
+    ) {
+      setAnnouncement(
+        `Slide ${selectedSnap + 1} of ${api.scrollSnapList().length}`,
+      )
+    }
+
+    selectedSnapRef.current = selectedSnap
   }, [])
 
   const scrollPrev = React.useCallback(() => {
@@ -112,6 +129,7 @@ function Carousel({
     api.on("select", onSelect)
 
     return () => {
+      api?.off("reInit", onSelect)
       api?.off("select", onSelect)
     }
   }, [api, onSelect])
@@ -139,6 +157,9 @@ function Carousel({
         {...props}
       >
         {children}
+        <span aria-live="polite" aria-atomic="true" className="sr-only">
+          {announcement}
+        </span>
       </div>
     </CarouselContext.Provider>
   )
@@ -207,7 +228,7 @@ function CarouselPrevious({
       onClick={scrollPrev}
       {...props}
     >
-      <ArrowLeft />
+      <ArrowLeft aria-hidden="true" />
       <span className="sr-only">Previous slide</span>
     </Button>
   )
@@ -237,7 +258,7 @@ function CarouselNext({
       onClick={scrollNext}
       {...props}
     >
-      <ArrowRight />
+      <ArrowRight aria-hidden="true" />
       <span className="sr-only">Next slide</span>
     </Button>
   )

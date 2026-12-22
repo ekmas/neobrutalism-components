@@ -14,7 +14,12 @@ export default function AvatarDropdownDemo() {
     <DropdownMenu>
       <DropdownMenuTrigger
         render={
-          <Button variant="noShadow" size="icon" className="rounded-full" />
+          <Button
+            variant="noShadow"
+            size="icon"
+            className="rounded-full"
+            aria-label="Open account menu"
+          />
         }
       >
         <Avatar>

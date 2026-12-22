@@ -34,6 +34,7 @@ async function Navbar() {
           <Link
             className="text-[22px] size-8 rounded-base flex bg-main text-main-foreground border-2 border-black items-center justify-center font-heading"
             href={"/"}
+            aria-label="Neobrutalism Components home"
           >
             N
           </Link>
@@ -81,6 +82,7 @@ async function Navbar() {
           <div className="flex items-center justify-end gap-4">
             <a
               target="_blank"
+              aria-label="Neobrutalism Components on GitHub"
               href="https://github.com/ekmas/neobrutalism-components"
               className="flex gap-2 items-center justify-center rounded-base border-2 border-border shadow-nav px-1.5 h-9 transition-all hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-none"
             >
@@ -99,6 +101,7 @@ async function Navbar() {
             </a>
             <a
               target="_blank"
+              aria-label="Samuel Breznjak on X"
               href="https://twitter.com/samuelbreznjak"
               className="flex items-center justify-center rounded-base border-2 border-border shadow-nav size-9 transition-all hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-none"
             >
