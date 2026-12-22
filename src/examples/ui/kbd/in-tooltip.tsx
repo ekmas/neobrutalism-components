@@ -19,6 +19,7 @@ export default function KbdInTooltipDemo() {
               variant="neutral"
               size="icon"
               className="shadow-none! hover:translate-x-0! hover:translate-y-0!"
+              aria-label="Save changes"
             />
           }
         >

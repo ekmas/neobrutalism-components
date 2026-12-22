@@ -344,7 +344,7 @@ const CollapsibleExample = () => (
         }
       >
         <ChevronsUpDown className="size-4" />
-        <span className="sr-only">Toggle</span>
+        <span className="sr-only">Toggle starred repositories</span>
       </CollapsibleTrigger>
     </div>
     <div className="rounded-base border-2 border-border bg-background px-4 py-3 font-mono font-base text-foreground text-sm">

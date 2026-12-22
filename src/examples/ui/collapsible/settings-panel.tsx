@@ -77,6 +77,11 @@ export default function CollapsibleSettingsPanelDemo() {
                 variant="noShadow"
                 size="icon"
                 className="bg-secondary-background text-foreground"
+                aria-label={
+                  isOpen
+                    ? "Hide additional radius fields"
+                    : "Show additional radius fields"
+                }
               />
             }
           >

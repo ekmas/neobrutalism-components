@@ -13,7 +13,11 @@ export default function TooltipWithKeyboardShortcutDemo() {
   return (
     <TooltipProvider>
       <Tooltip>
-        <TooltipTrigger render={<Button variant="noShadow" size="icon" />}>
+        <TooltipTrigger
+          render={
+            <Button variant="noShadow" size="icon" aria-label="Save changes" />
+          }
+        >
           <SaveIcon />
         </TooltipTrigger>
         <TooltipContent>
